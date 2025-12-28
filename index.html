@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamVideo - Akses Dulu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #0f0f0f;
+            color: #f1f1f1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .access-container {
+            max-width: 800px;
+            width: 90%;
+            padding: 40px;
+            background-color: #1a1a1a;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(255, 60, 0, 0.1);
+            text-align: center;
+        }
+        
+        .access-logo {
+            font-size: 42px;
+            font-weight: bold;
+            color: #ff3c00;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .access-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        
+        .access-subtitle {
+            color: #aaa;
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .links-container {
+            background-color: #222;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 4px solid #ff3c00;
+        }
+        
+        .links-title {
+            color: #ff3c00;
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .access-link {
+            display: block;
+            background-color: #333;
+            color: #ff3c00;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            text-align: center;
+            word-break: break-all;
+        }
+        
+        .access-link:hover {
+            background-color: #ff3c00;
+            color: white;
+            border-color: #ff3c00;
+            transform: translateY(-3px);
+        }
+        
+        .access-note {
+            background-color: #222;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 14px;
+            color: #aaa;
+            text-align: left;
+            border-left: 4px solid #444;
+        }
+        
+        .timer-display {
+            font-size: 18px;
+            margin: 20px 0;
+            color: #ff3c00;
+            font-weight: bold;
+        }
+        
+        .continue-btn {
+            background-color: #ff3c00;
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .continue-btn:hover {
+            background-color: #ff5500;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 60, 0, 0.4);
+        }
+        
+        .continue-btn:disabled {
+            background-color: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .loading {
+            display: none;
+            margin-top: 20px;
+            color: #ff3c00;
+        }
+        
+        .checkmark {
+            color: #4CAF50;
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #222;
+            border-radius: 8px;
+            text-align: left;
+        }
+        
+        .step-number {
+            background-color: #ff3c00;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .access-container {
+                padding: 20px;
+                width: 95%;
+            }
+            
+            .access-logo {
+                font-size: 32px;
+            }
+            
+            .access-title {
+                font-size: 22px;
+            }
+            
+            .access-link {
+                padding: 12px;
+                font-size: 14px;
+            }
+            
+            .continue-btn {
+                padding: 14px 30px;
+                font-size: 16px;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .access-container {
+                padding: 15px;
+            }
+            
+            .access-logo {
+                font-size: 28px;
+            }
+            
+            .links-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="access-container" id="accessPage">
+        <div class="access-logo">StreamVideo</div>
+        <h1 class="access-title">Akses Video Streaming Premium</h1>
+        <p class="access-subtitle">Untuk mengakses konten video premium, silakan ikuti langkah-langkah berikut:</p>
+        
+        <div class="step">
+            <div class="step-number">1</div>
+            <div>Klik kedua link di bawah ini (akan terbuka di tab baru)</div>
+        </div>
+        
+        <div class="links-container">
+            <div class="links-title">Link Akses Wajib:</div>
+            <a href="https://s.shopee.co.id/9pXd6C2w3l" target="_blank" class="access-link" id="link1">
+                🔗 Link Akses 1 - https://s.shopee.co.id/9pXd6C2w3l
+            </a>
+            <a href="https://otieu.com/4/9815427" target="_blank" class="access-link" id="link2">
+                🔗 Link Akses 2 - https://otieu.com/4/9815427
+            </a>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">2</div>
+            <div>Tunggu selama <span id="timer">30</span> detik di halaman yang terbuka</div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">3</div>
+            <div>Klik tombol "Lanjutkan ke StreamVideo" di bawah</div>
+        </div>
+        
+        <div class="access-note">
+            ⚠️ <strong>Penting:</strong> Pastikan Anda telah mengklik dan menunggu di kedua link di atas sebelum melanjutkan. Sistem akan memverifikasi akses Anda.
+        </div>
+        
+        <div class="timer-display">
+            ⏱️ Waktu verifikasi: <span id="countdown">30</span> detik
+        </div>
+        
+        <div class="loading" id="loading">
+            Memverifikasi akses Anda...
+        </div>
+        
+        <button class="continue-btn" id="continueBtn" disabled>
+            Tunggu 30 detik untuk melanjutkan...
+        </button>
+    </div>
+    
+    <!-- Halaman Streaming Video (Awalnya Tersembunyi) -->
+    <div class="container hidden" id="streamingPage">
+        <div class="header">
+            <div>
+                <div class="logo">StreamVideo</div>
+                <div class="subtitle">Nikmati 10 video streaming terbaru</div>
+            </div>
+            <div class="subtitle">Total: 10 Video</div>
+        </div>
+        
+        <h2 class="section-title">Video Terbaru</h2>
+        <div class="video-grid" id="latest-videos">
+            <!-- Video akan dimuat di sini -->
+        </div>
+        
+        <div class="footer">
+            StreamVideo Platform - Menampilkan 10 video terbaru
+        </div>
+    </div>
+    
+    <div class="modal hidden" id="videoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalVideoTitle">Video Player</div>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="video-container">
+                <video id="modalVideo" controls>
+                    <source src="" type="video/mp4">
+                    Browser Anda tidak mendukung pemutar video.
+                </video>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Data video streaming
+        const videoData = [
+            { 
+                id: 1, 
+                title: "Video 1", 
+                url: "https://cdn.videy.co/TAkSEDj21.mp4"
+            },
+            { 
+                id: 2, 
+                title: "Video 2", 
+                url: "https://cdn.videy.co/EfuTm9sL1.mp4"
+            },
+            { 
+                id: 3, 
+                title: "Video 3", 
+                url: "https://cdn.videy.co/PbxtW3uD1.mp4"
+            },
+            { 
+                id: 4, 
+                title: "Video 4", 
+                url: "https://cdn.videy.co/wEkJbSvy1.mp4"
+            },
+            { 
+                id: 5, 
+                title: "Video 5", 
+                url: "https://cdn.videy.co/7ZTK1ZVa1.mp4"
+            },
+            { 
+                id: 6, 
+                title: "Video 6", 
+                url: "https://cdn.videy.co/RAV1lIOf1.mp4"
+            },
+            { 
+                id: 7, 
+                title: "Video 7", 
+                url: "https://cdn.videy.co/e6rDYiK91.mp4"
+            },
+            { 
+                id: 8, 
+                title: "Video 8", 
+                url: "https://cdn.videy.co/ebvq7q2M1.mp4"
+            },
+            { 
+                id: 9, 
+                title: "Video 9", 
+                url: "https://cdn.videy.co/8UrUtXYe1.mp4"
+            },
+            { 
+                id: 10, 
+                title: "Video 10", 
+                url: "https://cdn.videy.co/wKEBHZND1.mp4"
+            }
+        ];
+
+        // Elemen DOM untuk halaman akses
+        const accessPage = document.getElementById('accessPage');
+        const streamingPage = document.getElementById('streamingPage');
+        const continueBtn = document.getElementById('continueBtn');
+        const countdownDisplay = document.getElementById('countdown');
+        const loading = document.getElementById('loading');
+        const link1 = document.getElementById('link1');
+        const link2 = document.getElementById('link2');
+        
+        // Elemen DOM untuk streaming video
+        const modal = document.getElementById('videoModal');
+        const modalVideo = document.getElementById('modalVideo');
+        const modalVideoTitle = document.getElementById('modalVideoTitle');
+        const closeModalBtn = document.getElementById('closeModal');
+        
+        // Variabel timer
+        let countdown = 30;
+        let timerInterval;
+        let linksClicked = {
+            link1: false,
+            link2: false
+        };
+        
+        // Fungsi untuk memulai countdown
+        function startCountdown() {
+            countdown = 30;
+            countdownDisplay.textContent = countdown;
+            continueBtn.disabled = true;
+            continueBtn.textContent = `Tunggu ${countdown} detik untuk melanjutkan...`;
+            
+            timerInterval = setInterval(() => {
+                countdown--;
+                countdownDisplay.textContent = countdown;
+                continueBtn.textContent = `Tunggu ${countdown} detik untuk melanjutkan...`;
+                
+                if (countdown <= 0) {
+                    clearInterval(timerInterval);
+                    continueBtn.disabled = false;
+                    continueBtn.textContent = "✅ Lanjutkan ke StreamVideo";
+                }
+            }, 1000);
+        }
+        
+        // Fungsi untuk menangani klik link
+        function handleLinkClick(linkId) {
+            linksClicked[linkId] = true;
+            
+            // Simpan status di localStorage agar tidak perlu klik ulang jika refresh
+            localStorage.setItem(linkId, 'clicked');
+            
+            // Tampilkan loading jika kedua link sudah diklik
+            if (linksClicked.link1 && linksClicked.link2) {
+                loading.style.display = 'block';
+            }
+        }
+        
+        // Fungsi untuk memuat halaman streaming
+        function loadStreamingPage() {
+            // Sembunyikan halaman akses
+            accessPage.classList.add('hidden');
+            
+            // Tampilkan halaman streaming
+            streamingPage.classList.remove('hidden');
+            modal.classList.remove('hidden');
+            
+            // Tampilkan video
+            displayVideos();
+        }
+        
+        // Fungsi untuk mengformat durasi video
+        function formatDuration(seconds) {
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = Math.floor(seconds % 60);
+            
+            if (hours > 0) {
+                return `${hours}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+            return `${minutes}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Fungsi untuk mendapatkan durasi video
+        async function getVideoDuration(url) {
+            return new Promise((resolve) => {
+                const video = document.createElement('video');
+                video.preload = 'metadata';
+                
+                video.onloadedmetadata = function() {
+                    URL.revokeObjectURL(video.src);
+                    resolve(video.duration);
+                };
+                
+                video.onerror = function() {
+                    resolve(Math.floor(Math.random() * 270) + 30);
+                };
+                
+                video.src = url;
+            });
+        }
+
+        // Fungsi untuk membuat elemen video
+        async function createVideoElement(video, index) {
+            const videoCard = document.createElement('div');
+            videoCard.className = 'video-card';
+            videoCard.dataset.videoId = video.id;
+            
+            let duration = await getVideoDuration(video.url);
+            let durationText = duration > 0 ? formatDuration(duration) : "0:00";
+            
+            videoCard.innerHTML = `
+                <div class="video-thumbnail">
+                    <div class="thumbnail-text">VIDEO VIRAL TERBARU</div>
+                    <div class="viral-badge">${index < 3 ? 'VIRAL' : 'BARU'}</div>
+                    <div class="play-btn">▶</div>
+                    <div class="video-duration">${durationText}</div>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">Video ${video.id}</div>
+                    <div class="video-id">ID: ${video.id}</div>
+                </div>
+            `;
+            
+            videoCard.addEventListener('click', function() {
+                openVideoModal(video);
+            });
+            
+            return videoCard;
+        }
+        
+        function openVideoModal(video) {
+            modalVideo.src = video.url;
+            modalVideoTitle.textContent = `Video ${video.id}`;
+            modal.style.display = 'flex';
+            
+            const playPromise = modalVideo.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(e => {
+                    console.log("Autoplay diblokir, pengguna harus klik manual");
+                });
+            }
+        }
+        
+        function closeVideoModal() {
+            modal.style.display = 'none';
+            modalVideo.pause();
+            modalVideo.currentTime = 0;
+        }
+        
+        async function displayVideos() {
+            const latestVideosContainer = document.getElementById('latest-videos');
+            latestVideosContainer.innerHTML = '';
+            
+            const loadingElement = document.createElement('div');
+            loadingElement.textContent = 'Memuat video...';
+            loadingElement.style.textAlign = 'center';
+            loadingElement.style.padding = '40px';
+            loadingElement.style.gridColumn = '1 / -1';
+            latestVideosContainer.appendChild(loadingElement);
+            
+            for (let i = 0; i < videoData.length; i++) {
+                const videoElement = await createVideoElement(videoData[i], i);
+                latestVideosContainer.appendChild(videoElement);
+            }
+            
+            latestVideosContainer.removeChild(loadingElement);
+        }
+        
+        // Event Listeners untuk halaman akses
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cek apakah sudah pernah mengklik link sebelumnya
+            if (localStorage.getItem('link1') === 'clicked') {
+                linksClicked.link1 = true;
+            }
+            if (localStorage.getItem('link2') === 'clicked') {
+                linksClicked.link2 = true;
+            }
+            
+            // Mulai countdown
+            startCountdown();
+            
+            // Event untuk link 1
+            link1.addEventListener('click', function() {
+                handleLinkClick('link1');
+            });
+            
+            // Event untuk link 2
+            link2.addEventListener('click', function() {
+                handleLinkClick('link2');
+            });
+            
+            // Event untuk tombol continue
+            continueBtn.addEventListener('click', function() {
+                if (!continueBtn.disabled) {
+                    loadStreamingPage();
+                }
+            });
+            
+            // Event untuk streaming video (setelah halaman dimuat)
+            closeModalBtn.addEventListener('click', closeVideoModal);
+            
+            modal.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    closeVideoModal();
+                }
+            });
+            
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && modal.style.display === 'flex') {
+                    closeVideoModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
